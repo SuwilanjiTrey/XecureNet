@@ -1,0 +1,44 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import { AuthProvider } from "@/contexts/AuthContext";
+import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
+import ApiTestPage from "./pages/ApiTestPage";
+import AIWorkflowTestPage from './pages/AiWorkflow';
+import { LoginPage } from "./components/LoginPage";
+import { AdminDashboard } from "./components/AdminDashboard";
+import { CustomerPortal } from "./components/CustomerPortal";
+
+import CustomerBlackboxTestPage from "./pages/CustomerBlackBox";
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <ThemeProvider defaultTheme="light" storageKey="xecure-theme">
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/customer" element={<CustomerPortal />} />
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/api-test" element={<ApiTestPage />} /> {/* Add test page route */}
+	     <Route path="/ai-workflow-test" element={<AIWorkflowTestPage />} />	
+  	    <Route path="/blackbox-c" element={<CustomerBlackboxTestPage />} />	
+            <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
+      </AuthProvider>
+    </ThemeProvider>
+  </QueryClientProvider>
+);
+
+export default App;

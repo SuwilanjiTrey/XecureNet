@@ -1,0 +1,31 @@
+src/
+   |-components/
+	 |-ui/(ui components)
+	 |-AdminDashboard.tsx
+	 |-CustomerPortal.tsx
+	 |-LandingPage.tsx
+	 |-LoginPage.tsx
+	 |-NotificationBell.tsx
+	 |-PaymentPage.tsx
+	 |-Sidebar.tsx
+	 |-ThemeToggle.tsx
+	 |-TransactionMonitor.tsx
+
+   |-contexts/
+	 |-Authcontext.tsx
+	 |-ThemeContext.tsx
+   |-hooks/
+	 |-use-mobile.tsx
+	 |-use-toast.ts
+   |-lib/
+	 |-utils.ts
+   |-pages/
+	 |-api-test.js
+	 |-Index.tsx
+	 |-NotFound.tsx
+
+   |-App.css
+   |-App.tsx
+   |-index.css
+   |-main.tsx
+   |-vite-env.d.ts
